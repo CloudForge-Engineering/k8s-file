@@ -34,7 +34,7 @@ spec:
       enableServiceLinks: false
       containers:
         - name: product-catalog
-          image: 060647991200.dkr.ecr.us-east-2.amazonaws.com/ecomerce/product-catalog:latest
+          image: 851904647851.dkr.ecr.us-east-1.amazonaws.com/ecommerce/product-catalog:latest
           ports:
             - name: grpc
               containerPort: 3550
@@ -60,7 +60,11 @@ spec:
               value: "true"
             - name: DB_CONNECTION_STRING
               valueFrom:
-                secretKeyRef: { name: app-secrets, key: PRODUCT_CATALOG_DB_CONNECTION_STRING }
+                secretKeyRef:
+                  {
+                    name: app-secrets,
+                    key: PRODUCT_CATALOG_DB_CONNECTION_STRING,
+                  }
           resources:
             requests: { cpu: 20m, memory: 19Mi }
             limits: { memory: 32Mi }

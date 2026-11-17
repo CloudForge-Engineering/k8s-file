@@ -19,7 +19,7 @@ spec:
       enableServiceLinks: false
       containers:
         - name: accounting
-          image: 060647991200.dkr.ecr.us-east-2.amazonaws.com/ecomerce/accounting:latest
+          image: 851904647851.dkr.ecr.us-east-1.amazonaws.com/ecommerce/accounting:latest
           envFrom:
             - configMapRef:
                 name: app-env
@@ -34,7 +34,8 @@ spec:
               value: "false"
             - name: DB_CONNECTION_STRING
               valueFrom:
-                secretKeyRef: { name: app-secrets, key: ACCOUNTING_DB_CONNECTION_STRING }
+                secretKeyRef:
+                  { name: app-secrets, key: ACCOUNTING_DB_CONNECTION_STRING }
           resources:
             requests: { cpu: 20m, memory: 96Mi }
             limits: { memory: 160Mi }

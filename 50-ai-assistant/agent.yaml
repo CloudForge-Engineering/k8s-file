@@ -51,7 +51,7 @@ spec:
               mountPath: /cassettes
       containers:
         - name: agent
-          image: 060647991200.dkr.ecr.us-east-2.amazonaws.com/ecomerce/agent:16
+          image: 851904647851.dkr.ecr.us-east-1.amazonaws.com/ecommerce/agent:16
           ports:
             - name: http
               containerPort: 8010
@@ -83,14 +83,21 @@ spec:
               value: "25"
             - name: API_KEY
               valueFrom:
-                secretKeyRef: { name: ai-secrets, key: LLM_API_KEY, optional: true }
+                secretKeyRef:
+                  { name: ai-secrets, key: LLM_API_KEY, optional: true }
             - name: ANTHROPIC_API_KEY
               valueFrom:
-                secretKeyRef: { name: ai-secrets, key: LLM_API_KEY, optional: true }
+                secretKeyRef:
+                  { name: ai-secrets, key: LLM_API_KEY, optional: true }
             # Only needed when the API key is not scoped to a workspace
             - name: ANTHROPIC_WORKSPACE_ID
               valueFrom:
-                secretKeyRef: { name: ai-secrets, key: ANTHROPIC_WORKSPACE_ID, optional: true }
+                secretKeyRef:
+                  {
+                    name: ai-secrets,
+                    key: ANTHROPIC_WORKSPACE_ID,
+                    optional: true,
+                  }
           resources:
             requests: { cpu: 50m, memory: 300Mi }
             limits: { memory: 500Mi }
