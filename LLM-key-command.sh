@@ -1,1 +1,1 @@
-kubectl -n ai-assistant create secret generic ai-secrets --from-literal=LLM_API_KEY=<your-AIza-key>
+kubectl -n ai-assistant create secret generic ai-secrets --from-literal=LLM_API_KEY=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

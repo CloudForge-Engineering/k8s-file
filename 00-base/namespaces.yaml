@@ -38,3 +38,12 @@ metadata:
   labels:
     app.kubernetes.io/part-of: astronomy-shop
     tier: ai
+
+# ---
+# apiVersion: v1
+# kind: Namespace
+# metadata:
+#   name: deepseek-ai-assistant
+#   labels:
+#     app.kubernetes.io/part-of: astronomy-shop
+#     tier: ai
